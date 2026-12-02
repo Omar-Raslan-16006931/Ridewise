@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
 
 :root {
   --ink: #1f231e;
@@ -162,8 +162,6 @@ button {
   font-weight: 600;
   padding: 4px 8px;
   border-radius: 6px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 /* MAIN CONTENT VIEW */
@@ -213,10 +211,8 @@ button {
 }
 
 .balance-hero-eyebrow {
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: #bed5c5;
   font-weight: 500;
 }
@@ -310,10 +306,8 @@ button {
 }
 
 .today-budget-eyebrow {
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--muted);
   font-weight: 600;
   white-space: nowrap;
@@ -417,7 +411,7 @@ button {
 }
 
 .today-stat-val {
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 13.5px;
   font-weight: 700;
   color: var(--ink);
@@ -714,7 +708,7 @@ button {
 }
 
 .week-switcher-dates {
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: var(--muted);
 }
@@ -754,11 +748,9 @@ button {
 }
 
 .budget-hero-eyebrow {
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
-  text-transform: uppercase;
   color: var(--muted);
-  letter-spacing: 0.08em;
   font-weight: 600;
 }
 
@@ -771,7 +763,7 @@ button {
 }
 
 .budget-badge {
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 600;
   padding: 4px 10px;
@@ -850,7 +842,7 @@ button {
 .budget-progress-labels {
   display: flex;
   justify-content: space-between;
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: var(--muted);
 }
@@ -931,11 +923,10 @@ button {
 
 .daily-day-label {
   margin-top: 6px;
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: 600;
   color: var(--muted);
-  text-transform: uppercase;
 }
 
 .daily-col-btn.today .daily-day-label {
@@ -1164,7 +1155,7 @@ button {
 .bus-meter-labels {
   display: flex;
   justify-content: space-between;
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--muted);
 }
@@ -1187,7 +1178,7 @@ button {
   color: var(--muted);
 }
 .bus-row b {
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
 
@@ -1305,7 +1296,7 @@ button {
 }
 
 .space-code-text {
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 22px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -1465,10 +1456,8 @@ button {
 }
 
 .trio-label {
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--muted);
   font-weight: 700;
   white-space: nowrap;
@@ -1654,7 +1643,7 @@ button {
 }
 
 .hero-amount-curr {
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 20px;
   font-weight: 600;
   color: var(--muted);
@@ -1709,9 +1698,7 @@ button {
   font-size: 12px;
   font-weight: 600;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .segmented-control {
@@ -1914,9 +1901,7 @@ button {
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .solo-scope-bar {
@@ -2000,7 +1985,7 @@ button {
 .trend-chart-stat-sub {
   font-size: 11px;
   color: var(--muted);
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .trend-chart-container {
@@ -2204,9 +2189,7 @@ button {
   font-size: 12px;
   font-weight: 700;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .monthly-runrate-hero-val {
@@ -2228,7 +2211,6 @@ button {
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 6px;
-  text-transform: uppercase;
 }
 
 /* Monthly Progress Track with Average Spending Dotted Marker */
@@ -2294,7 +2276,7 @@ button {
   padding: 2px 6px;
   border-radius: 4px;
   white-space: nowrap;
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
@@ -2329,8 +2311,6 @@ button {
   font-size: 11px;
   font-weight: 700;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .payer-split-amount {
@@ -2470,12 +2450,10 @@ button {
 }
 
 .pulse-cell-day {
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: 700;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 
 .pulse-day-cell.today .pulse-cell-day {
@@ -2519,7 +2497,7 @@ button {
   font-size: 10.5px;
   font-weight: 700;
   color: var(--muted);
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .pulse-day-cell.selected .pulse-cell-amount {
@@ -2562,8 +2540,6 @@ button {
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 999px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .day-inspector-tag.college {
@@ -2594,9 +2570,8 @@ button {
 
 .day-inspector-metric-label {
   font-size: 10.5px;
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
-  text-transform: uppercase;
 }
 
 .day-inspector-metric-val {
@@ -2639,9 +2614,7 @@ button {
   font-size: 12px;
   font-weight: 700;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .bus-member-cards-grid {
@@ -2664,8 +2637,6 @@ button {
   font-size: 11px;
   font-weight: 700;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .bus-member-val {
@@ -2702,7 +2673,7 @@ button {
   font-size: 11px;
   font-weight: 600;
   color: var(--muted);
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ========================================================
@@ -2792,7 +2763,7 @@ button {
 
 .daily-pulse-target-tag {
   font-size: 10.5px;
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   color: #71786e;
   background: #ffffff;
   padding: 0 4px;
@@ -2827,7 +2798,7 @@ button {
 .daily-pulse-val-label {
   font-size: 11px;
   font-weight: 700;
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
   white-space: nowrap;
   line-height: 1;
@@ -2877,8 +2848,7 @@ button {
   font-size: 11px;
   font-weight: 700;
   color: var(--muted);
-  font-family: "DM Mono", monospace;
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
   padding: 2px 4px;
   border-radius: 4px;
   line-height: 1;
@@ -2934,10 +2904,8 @@ button {
 .monthly-compare-label {
   font-size: 10.5px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--muted);
-  font-family: "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3620,3 +3588,336 @@ textarea:focus-visible {
 .settings-item-sub {
   font-weight: 400;
 }
+
+/* ========================================================
+   CLEAN LAYER (Dec 2026)
+   Same cream / forest green / lime. Fewer boxes, quieter labels,
+   rolling numbers, a monthly view, and motion that answers taps.
+   ======================================================== */
+
+/* ---------- labels: sentence case, no mono ---------- */
+.balance-hero-eyebrow,
+.today-budget-eyebrow,
+.budget-hero-eyebrow,
+.today-stat-label,
+.budget-stat-label,
+.trio-label,
+.monthly-runrate-hero-label {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* ---------- rolling money ---------- */
+.rolling-money {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rm-cur {
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-right: 0.28em;
+  opacity: 0.75;
+  align-self: flex-start;
+  margin-top: 0.22em;
+}
+.rm-cents {
+  font-size: 0.55em;
+  font-weight: 600;
+  opacity: 0.8;
+  letter-spacing: 0;
+}
+.balance-hero-amount {
+  font-size: 52px;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+.today-budget-amount {
+  font-size: 40px !important;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--green);
+}
+.today-budget-amount.over { color: #a84942; }
+.today-budget-title { align-items: baseline; gap: 8px; }
+
+/* ---------- ride list: one surface, rows inside ---------- */
+.trip-list {
+  gap: 0;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.trip-list .trip-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 16px 16px 14px;
+  position: relative;
+  animation: rowIn 420ms var(--ease-out) both;
+}
+.trip-list .trip-card + .trip-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 70px;
+  right: 16px;
+  height: 1px;
+  background: var(--line);
+}
+.trip-list .trip-card:nth-child(1) { animation-delay: 0ms; }
+.trip-list .trip-card:nth-child(2) { animation-delay: 35ms; }
+.trip-list .trip-card:nth-child(3) { animation-delay: 70ms; }
+.trip-list .trip-card:nth-child(4) { animation-delay: 105ms; }
+.trip-list .trip-card:nth-child(5) { animation-delay: 140ms; }
+.trip-list .trip-card:nth-child(6) { animation-delay: 175ms; }
+.trip-list .trip-card:nth-child(7) { animation-delay: 210ms; }
+.trip-list .trip-card:nth-child(n + 8) { animation-delay: 240ms; }
+@keyframes rowIn {
+  from { transform: translateY(10px); opacity: 0.35; }
+  to { transform: none; opacity: 1; }
+}
+.trip-card:active { transform: none; background: rgba(36, 66, 52, 0.035); }
+.trip-direction-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+}
+.trip-direction-badge svg { display: block; }
+.trip-card-footer {
+  border-top: 0;
+  padding: 10px 0 0 54px;
+  margin-top: 0;
+}
+.trip-action-icon-btn {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.trip-action-icon-btn:active { background: rgba(36, 66, 52, 0.07); }
+
+/* ---------- nav icons ---------- */
+.nav-tab-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+}
+.nav-tab-icon svg { display: block; transition: transform var(--dur) var(--ease-spring); }
+.nav-tab-btn.active .nav-tab-icon svg { transform: translateY(-1px) scale(1.06); }
+
+/* ---------- settings / route icons ---------- */
+.settings-row-icon {
+  display: flex;
+  color: var(--green);
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+.commute-route-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0;
+}
+
+/* ========================================================
+   MONTHS CARD
+   ======================================================== */
+.months-card {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 20px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+}
+.months-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.months-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+.months-nav { display: flex; gap: 6px; }
+.months-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.months-arrow:disabled { opacity: 0.3; cursor: default; }
+.months-arrow:not(:disabled):active { transform: scale(0.9); background: var(--green-subtle); }
+
+.months-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.months-label { font-size: 14px; font-weight: 600; color: var(--muted); }
+.months-sofar { font-weight: 500; }
+.months-amount {
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.02;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+.months-cur {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-right: 6px;
+  color: var(--muted);
+  vertical-align: 18px;
+}
+.months-sub { font-size: 13.5px; color: var(--muted); }
+.months-change {
+  align-self: flex-start;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 8px;
+}
+.months-change.up { background: var(--pink); color: #8a3a22; }
+.months-change.down { background: var(--green-subtle); color: var(--green); }
+
+/* bars */
+.months-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  margin: 0 -18px;
+  padding: 4px 18px 2px;
+}
+.months-strip::-webkit-scrollbar { display: none; }
+.months-bar-btn {
+  flex: 1 0 58px;
+  max-width: 84px;
+  border: 0;
+  background: transparent;
+  padding: 6px 4px 8px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  scroll-snap-align: center;
+  color: var(--muted);
+}
+.months-bar-btn.active { background: var(--paper); color: var(--ink); }
+.months-bar-track {
+  height: 96px;
+  width: 28px;
+  display: flex;
+  align-items: flex-end;
+}
+.months-bar-fill {
+  width: 100%;
+  border-radius: 8px;
+  background: #cfd8c3;
+  transition: height 520ms var(--ease-out), background 220ms ease;
+  animation: barRiseClip 640ms var(--ease-out) both;
+}
+.months-bar-btn.active .months-bar-fill { background: var(--green); }
+@keyframes barRiseClip {
+  from { clip-path: inset(100% 0 0 0 round 8px); }
+  to { clip-path: inset(0 0 0 0 round 8px); }
+}
+.months-bar-val {
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.months-bar-name { font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+
+/* details */
+.months-details { display: flex; flex-direction: column; gap: 14px; }
+.months-split { display: flex; flex-direction: column; gap: 10px; }
+.months-split-bar {
+  height: 10px;
+  border-radius: 6px;
+  background: var(--pink);
+  overflow: hidden;
+}
+.months-split-campus {
+  display: block;
+  height: 100%;
+  background: var(--lime);
+  border-radius: 6px 0 0 6px;
+  transition: width 520ms var(--ease-out);
+}
+.months-split-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+.months-split-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.months-split-legend b { color: var(--ink); font-weight: 700; margin-left: 2px; }
+.months-stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.months-stats > div {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 11px 13px;
+}
+.months-stats dt { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.months-stats dd {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  font-variant-numeric: tabular-nums;
+}
+.months-payers { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.months-payers b { color: var(--ink); }
+
+/* month change: slide in from the side you swiped toward */
+.months-from-left { animation: monthFromRight 360ms var(--ease-out) both; }
+.months-from-right { animation: monthFromLeft 360ms var(--ease-out) both; }
+@keyframes monthFromRight { from { transform: translateX(28px); opacity: 0.3; } to { transform: none; opacity: 1; } }
+@keyframes monthFromLeft { from { transform: translateX(-28px); opacity: 0.3; } to { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .trip-list .trip-card,
+  .months-bar-fill,
+  .months-from-left,
+  .months-from-right { animation: none !important; }
+  .months-bar-fill, .months-split-campus { transition: none; }
+}
+.months-change.neutral { background: var(--paper); color: var(--muted); }
+.trip-list .trip-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
+.trip-list .trip-payer-tag { white-space: nowrap; font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.trip-list .trip-actions { gap: 2px; flex-shrink: 0; align-items: center; }
+.trip-list .trip-card-footer { padding-left: 0; } .trip-list .trip-payer-tag { overflow: visible; }

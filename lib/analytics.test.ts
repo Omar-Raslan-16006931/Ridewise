@@ -309,3 +309,29 @@ test("computeTodayBudget rolls missed college days onto the days left", () => {
   assert.equal(tuesday.collegeDaysLeft, 1);
   assert.equal(tuesday.nextCollegeDay, "Wed");
 });
+
+test("computeMonthlyHistory buckets your share by calendar month", async () => {
+  const { computeMonthlyHistory, monthOverMonth } = await import("./analytics");
+  const t = (id: string, ride_at: string, amount: number, mode: "shared" | "solo", solo_by: string | null, paid_by: string, direction: "campus" | "home" = "campus") =>
+    ({ id, ride_at, amount, trip_mode: mode, solo_by, paid_by, direction, notes: null, settled_at: null, settled_by: null });
+  const trips = [
+    t("a", "2026-10-10T08:00:00", 100, "shared", null, "o"),
+    t("b", "2026-10-10T16:00:00", 80, "shared", null, "k", "home"),
+    t("c", "2026-12-02T08:00:00", 120, "solo", "o", "o"),
+    t("d", "2026-12-03T08:00:00", 90, "solo", "k", "k"),
+  ];
+  const h = computeMonthlyHistory(trips, "o", new Date("2026-12-05T12:00:00"));
+  assert.deepEqual(h.map((m) => m.key), ["2026-10", "2026-11", "2026-12"]);
+  assert.equal(h[0].personal, 90);
+  assert.equal(h[0].campus, 50);
+  assert.equal(h[0].home, 40);
+  assert.equal(h[0].daysRidden, 1);
+  assert.equal(h[0].paidBy.o, 100);
+  assert.equal(h[1].personal, 0);
+  assert.equal(h[1].rides, 0);
+  assert.equal(h[2].personal, 120);
+  assert.equal(h[2].soloRides, 1);
+  assert.equal(h[2].groupTotal, 210);
+  assert.equal(monthOverMonth(h, 2), null);
+  assert.equal(monthOverMonth(h, 0), null);
+});

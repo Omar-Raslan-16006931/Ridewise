@@ -5,6 +5,9 @@ import { getSupabase } from "../lib/supabase";
 import type { Member, RideGroup, Trip } from "../lib/types";
 import { describeTrip } from "../lib/ride-notifications";
 import { usePullToRefresh } from "../lib/use-pull-to-refresh";
+import { Icon } from "./icons";
+import { MonthsCard } from "./months-card";
+import { RollingMoney } from "./rolling-money";
 import {
   isNativeApp,
   getNotificationPermission,
@@ -44,6 +47,7 @@ import {
   personalAverageWeeklySpend,
   personalAverageMonthlySpend,
   computeMonthlyComparisonMetrics,
+  computeMonthlyHistory,
   computeTodayBudget,
   collegeDaysLeft,
   type SoloScope,
@@ -774,6 +778,8 @@ export default function Home() {
     };
   }, [trips, timeHorizon, weekOffset, weeklyBudget, currentUserId, soloScope]);
 
+  const monthlyHistory = useMemo(() => computeMonthlyHistory(trips, currentUserId), [trips, currentUserId]);
+
   async function saveTrip(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -1118,7 +1124,7 @@ export default function Home() {
                     style={{ background: "linear-gradient(135deg, #10b981, #059669)", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}
                     onClick={() => void signInWithPasskey()}
                   >
-                    <span>🔑</span> Sign in with Face ID
+                    Sign in with Face ID
                   </button>
                 )}
                 <button
@@ -1149,7 +1155,7 @@ export default function Home() {
                     : `You owe ${otherMember?.display_name ?? "Khaled"}`}
                 </span>
                 <div className="balance-hero-amount">
-                  {stats.net === 0 ? "EGP 0.00" : money.format(Math.abs(stats.net))}
+                  <RollingMoney value={stats.net} />
                 </div>
                 <p className="balance-hero-sub">
                   {stats.net === 0 ? "No pending halves right now" : "Across unsettled shared rides"}
@@ -1168,33 +1174,12 @@ export default function Home() {
                 </div>
               </section>
 
-              {/* Top Quick Settlement Strip if pending */}
-              {stats.net !== 0 && (
-                <div className="rides-settlement-strip">
-                  <div className="rides-settlement-info">
-                    <span className="rides-settlement-icon">⚖️</span>
-                    <span>
-                      {stats.net > 0
-                        ? `${otherMember?.display_name ?? "Khaled"} owes you ${money.format(stats.net)}`
-                        : `You owe ${otherMember?.display_name ?? "Khaled"} ${money.format(Math.abs(stats.net))}`}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    className="rides-settlement-btn"
-                    onClick={() => setRidesFilter("unsettled")}
-                  >
-                    Review {unsettledTrips.length} {unsettledTrips.length === 1 ? "ride" : "rides"}
-                  </button>
-                </div>
-              )}
-
               {/* TODAY'S COMMUTE BUDGET CARD */}
               <section className="today-budget-card">
                 <div className="today-budget-header">
                   <div className="today-budget-title-wrap">
                     <span className="today-budget-eyebrow">
-                      Today’s Allowance · {new Intl.DateTimeFormat("en", { weekday: "short", month: "short", day: "numeric" }).format(new Date())}
+                      Today · {new Intl.DateTimeFormat("en", { weekday: "short", month: "short", day: "numeric" }).format(new Date())}
                     </span>
                     <div className="today-budget-title">
                       {!analytics.todayMetrics.isCollegeDay ? (
@@ -1208,12 +1193,12 @@ export default function Home() {
                         </>
                       ) : analytics.todayMetrics.todayRemaining >= 0 ? (
                         <>
-                          <span className="today-budget-amount">{money.format(analytics.todayMetrics.todayRemaining)}</span>
+                          <span className="today-budget-amount"><RollingMoney value={analytics.todayMetrics.todayRemaining} /></span>
                           <span className="today-budget-sub">left today</span>
                         </>
                       ) : (
                         <>
-                          <span className="today-budget-amount over">{money.format(Math.abs(analytics.todayMetrics.todayRemaining))}</span>
+                          <span className="today-budget-amount over"><RollingMoney value={analytics.todayMetrics.todayRemaining} /></span>
                           <span className="today-budget-sub over">over today’s budget</span>
                         </>
                       )}
@@ -1321,7 +1306,7 @@ export default function Home() {
                         <div className="trip-card-main">
                           <div className="trip-card-left">
                             <div className={`trip-direction-badge ${trip.direction}`}>
-                              {trip.direction === "campus" ? "🎓" : "🏡"}
+                              <Icon name={trip.direction === "campus" ? "toCampus" : "toHome"} size={20} strokeWidth={2.2} />
                             </div>
                             <div className="trip-card-info">
                               <span className="trip-card-title">
@@ -1498,7 +1483,7 @@ export default function Home() {
                 <div className="monthly-progress-wrap">
                   {/* Status text above bar to left */}
                   <div style={{ display: "flex", justifyContent: "flex-start", alignItems: "center" }}>
-                    <span style={{ fontSize: "11px", fontWeight: 700, fontFamily: "DM Mono, monospace", color: analytics.monthlyMetrics.statusColor === "red" ? "var(--red)" : analytics.monthlyMetrics.statusColor === "yellow" ? "#d97706" : "var(--green)" }}>
+                    <span style={{ fontSize: "11px", fontWeight: 700, fontVariantNumeric: "tabular-nums", color: analytics.monthlyMetrics.statusColor === "red" ? "var(--red)" : analytics.monthlyMetrics.statusColor === "yellow" ? "#d97706" : "var(--green)" }}>
                       {analytics.monthlyMetrics.statusColor === "green" && "● Within budget"}
                       {analytics.monthlyMetrics.statusColor === "yellow" && "▲ Above expected avg"}
                       {analytics.monthlyMetrics.statusColor === "red" && "■ Near / over limit"}
@@ -1531,7 +1516,7 @@ export default function Home() {
                   </div>
 
                   {/* Below bar: Current spend to left, Budget limit to right */}
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "11px", color: "var(--muted)", fontFamily: "DM Mono, monospace", marginTop: "4px" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "11px", color: "var(--muted)", fontVariantNumeric: "tabular-nums", marginTop: "4px" }}>
                     <span>
                       Current: <b style={{ color: "var(--ink)" }}>{money.format(analytics.monthlyMetrics.currentMonthSpend)}</b>
                     </span>
@@ -1569,14 +1554,14 @@ export default function Home() {
                     <div className="bus-member-card">
                       <span className="bus-member-label">You ({currentName})</span>
                       <span className="bus-member-val">{money.format(analytics.personalAllTimeSpend)}</span>
-                      <span className="bus-member-sub" style={{ fontFamily: "DM Mono, monospace", fontWeight: 600 }}>
+                      <span className="bus-member-sub" style={{ fontVariantNumeric: "tabular-nums", fontWeight: 600 }}>
                         {((analytics.personalAllTimeSpend / BUS_BENCHMARK) * 100).toFixed(1)}% of EGP 42,000
                       </span>
                     </div>
                     <div className="bus-member-card">
                       <span className="bus-member-label">{otherMember?.display_name || "Co-pilot"}</span>
                       <span className="bus-member-val">{money.format(stats.personalSpendByOther)}</span>
-                      <span className="bus-member-sub" style={{ fontFamily: "DM Mono, monospace", fontWeight: 600 }}>
+                      <span className="bus-member-sub" style={{ fontVariantNumeric: "tabular-nums", fontWeight: 600 }}>
                         {((stats.personalSpendByOther / BUS_BENCHMARK) * 100).toFixed(1)}% of EGP 42,000
                       </span>
                     </div>
@@ -1593,6 +1578,8 @@ export default function Home() {
               key={`tab-trends-${timeHorizon === "week" ? weekOffset : timeHorizon}`}
               {...(timeHorizon === "week" ? weekSwipeHandlers : {})}
             >
+              <MonthsCard history={monthlyHistory} members={members} currentUserId={currentUserId} />
+
               {/* Time Horizon Pills */}
               <div className="filter-bar no-swipe">
                 {(["week", "4weeks", "3months", "lifetime"] as TimeHorizon[]).map((hz) => (
@@ -1689,7 +1676,7 @@ export default function Home() {
                               y={Math.max(padTop - 4, avgY - 4)}
                               textAnchor="end"
                               fontSize="8"
-                              fontFamily="DM Mono, monospace"
+                              fontFamily="Geist, system-ui, sans-serif"
                               fill="#888e84"
                             >
                               avg {Math.round(analytics.dailySpendingAvg)}
@@ -1731,7 +1718,7 @@ export default function Home() {
                                     y={height - 8}
                                     textAnchor="middle"
                                     fontSize="9"
-                                    fontFamily="DM Mono, monospace"
+                                    fontFamily="Geist, system-ui, sans-serif"
                                     fill={isSelected ? "var(--green)" : "var(--muted)"}
                                     fontWeight={isSelected ? "800" : "500"}
                                   >
@@ -1743,7 +1730,7 @@ export default function Home() {
                                     y={y - 4}
                                     textAnchor="middle"
                                     fontSize="8"
-                                    fontFamily="DM Mono, monospace"
+                                    fontFamily="Geist, system-ui, sans-serif"
                                     fontWeight="700"
                                     fill={isSelected ? "var(--green)" : "#525950"}
                                   >
@@ -1770,7 +1757,7 @@ export default function Home() {
                   {/* Route 1: To Campus */}
                   <div className="commute-route-box campus">
                     <div className="commute-route-header">
-                      <div className="commute-route-icon">🎓</div>
+                      <div className="commute-route-icon"><Icon name="toCampus" size={18} strokeWidth={2.2} /></div>
                       <div>
                         <span className="commute-route-title">Morning to Campus</span>
                         <div className="commute-route-spend">{money.format(analytics.campusSpend)}</div>
@@ -1789,7 +1776,7 @@ export default function Home() {
                   {/* Route 2: Back Home */}
                   <div className="commute-route-box home">
                     <div className="commute-route-header">
-                      <div className="commute-route-icon">🏡</div>
+                      <div className="commute-route-icon"><Icon name="toHome" size={18} strokeWidth={2.2} /></div>
                       <div>
                         <span className="commute-route-title">Evening Back Home</span>
                         <div className="commute-route-spend">{money.format(analytics.homeSpend)}</div>
@@ -1817,21 +1804,21 @@ export default function Home() {
                       className={`solo-scope-chip ${soloScope === "mine" ? "active" : ""}`}
                       onClick={() => setSoloScope("mine")}
                     >
-                      👤 My solo only
+                      My solo only
                     </button>
                     <button
                       type="button"
                       className={`solo-scope-chip ${soloScope === "all" ? "active" : ""}`}
                       onClick={() => setSoloScope("all")}
                     >
-                      👥 All solo
+                      All solo
                     </button>
                     <button
                       type="button"
                       className={`solo-scope-chip ${soloScope === "others" ? "active" : ""}`}
                       onClick={() => setSoloScope("others")}
                     >
-                      🤝 Others solo
+                      Others solo
                     </button>
                   </div>
                 </div>
@@ -1842,11 +1829,11 @@ export default function Home() {
                 </p>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginTop: "4px" }}>
                   <div style={{ background: "#fbf9f4", padding: "10px 12px", borderRadius: "8px", border: "1px solid #ede8dc" }}>
-                    <span style={{ fontSize: "10px", color: "var(--muted)", textTransform: "uppercase", fontWeight: 600, fontFamily: '"DM Mono", monospace' }}>Spend</span>
+                    <span style={{ fontSize: "10px", color: "var(--muted)", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>Spend</span>
                     <div style={{ fontSize: "18px", fontWeight: 800, color: "var(--ink)", marginTop: "2px" }}>{money.format(analytics.soloSpendVal)}</div>
                   </div>
                   <div style={{ background: "#fbf9f4", padding: "10px 12px", borderRadius: "8px", border: "1px solid #ede8dc" }}>
-                    <span style={{ fontSize: "10px", color: "var(--muted)", textTransform: "uppercase", fontWeight: 600, fontFamily: '"DM Mono", monospace' }}>Rides & Average</span>
+                    <span style={{ fontSize: "10px", color: "var(--muted)", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>Rides & Average</span>
                     <div style={{ fontSize: "18px", fontWeight: 800, color: "var(--ink)", marginTop: "2px" }}>
                       {analytics.soloRidesCount} <span style={{ fontSize: "12px", fontWeight: 500, color: "var(--muted)" }}>({money.format(analytics.soloAvgCost)})</span>
                     </div>
@@ -1913,12 +1900,12 @@ export default function Home() {
                 </div>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px", padding: "16px", background: "#f8f6f0", borderRadius: "var(--radius-md)", border: "1px solid #ece9df" }}>
-                  <span style={{ fontSize: "11px", color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '"DM Mono", monospace', fontWeight: 600 }}>
+                  <span style={{ fontSize: "11px", color: "var(--muted)", letterSpacing: "0.06em", fontVariantNumeric: "tabular-nums", fontWeight: 600 }}>
                     Net Balance
                   </span>
                   <div style={{ fontSize: "24px", fontWeight: 700, letterSpacing: "-1px", color: "var(--ink)" }}>
                     {stats.net === 0
-                      ? "All square 🎉"
+                      ? "All square"
                       : stats.net > 0
                       ? `${otherMember?.display_name ?? "Khaled"} owes you ${money.format(stats.net)}`
                       : `You owe ${otherMember?.display_name ?? "Khaled"} ${money.format(Math.abs(stats.net))}`}
@@ -1975,7 +1962,7 @@ export default function Home() {
                   onClick={() => setModal("budget")}
                 >
                   <div className="settings-item-title">
-                    <span>📅</span>
+                    <span className="settings-row-icon"><Icon name="calendar" size={20} /></span>
                     <div>
                       <div>Weekly Budget Routine</div>
                       <span className="settings-item-sub">{money.format(weeklyBudget)}/wk ({money.format(weeklyBudget / 4)}/day across 4 college days)</span>
@@ -1990,7 +1977,7 @@ export default function Home() {
                   onClick={() => setModal("shortcut")}
                 >
                   <div className="settings-item-title">
-                    <span>⚡</span>
+                    <span className="settings-row-icon"><Icon name="bolt" size={20} /></span>
                     <div>
                       <div>Add iOS Shortcut</div>
                       <span className="settings-item-sub">Log rides via Siri / Home Screen (Amount, Mode, Payer)</span>
@@ -2006,7 +1993,7 @@ export default function Home() {
                     onClick={() => void handleNotificationSetup()}
                   >
                     <div className="settings-item-title">
-                      <span>🔔</span>
+                      <span className="settings-row-icon"><Icon name="bell" size={20} /></span>
                       <div>
                         <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                           <span>Ride Notifications</span>
@@ -2037,7 +2024,7 @@ export default function Home() {
                     onClick={() => void handleNtfyTest()}
                   >
                     <div className="settings-item-title">
-                      <span>📣</span>
+                      <span className="settings-row-icon"><Icon name="send" size={20} /></span>
                       <div>
                         <div>{ntfyTesting ? "Sending…" : "Test ntfy Notification"}</div>
                         <span className="settings-item-sub">Send a test alert to the ntfy app</span>
@@ -2056,7 +2043,7 @@ export default function Home() {
                       onClick={() => void (hasPasskey ? verifyPasskey() : registerPasskey())}
                     >
                       <div className="settings-item-title">
-                        <span>🔑</span>
+                        <span className="settings-row-icon"><Icon name="key" size={20} /></span>
                         <div>
                           <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                             <span>Biometric Passkey</span>
@@ -2106,7 +2093,7 @@ export default function Home() {
                     }}
                   >
                     <div className="settings-item-title" style={{ color: "#a84942" }}>
-                      <span>🚪</span>
+                      <span className="settings-row-icon"><Icon name="exit" size={20} /></span>
                       <div>
                         <div>Sign Out</div>
                         <span className="settings-item-sub">{user.email ?? currentName}</span>
@@ -2121,7 +2108,7 @@ export default function Home() {
                     onClick={() => setModal("sign-in")}
                   >
                     <div className="settings-item-title">
-                      <span>👤</span>
+                      <span className="settings-row-icon"><Icon name="user" size={20} /></span>
                       <div>
                         <div>Sign In with Google</div>
                         <span className="settings-item-sub">Access your cloud shared workspace</span>
@@ -2144,7 +2131,7 @@ export default function Home() {
           className={`nav-tab-btn ${activeTab === "rides" ? "active" : ""}`}
           onClick={() => setActiveTab("rides")}
         >
-          <span className="nav-tab-icon">🚘</span>
+          <span className="nav-tab-icon"><Icon name="car" size={24} /></span>
           <span className="nav-tab-label">Rides</span>
         </button>
 
@@ -2153,7 +2140,7 @@ export default function Home() {
           className={`nav-tab-btn ${activeTab === "budget" ? "active" : ""}`}
           onClick={() => setActiveTab("budget")}
         >
-          <span className="nav-tab-icon">🎯</span>
+          <span className="nav-tab-icon"><Icon name="gauge" size={24} /></span>
           <span className="nav-tab-label">Budget</span>
         </button>
 
@@ -2172,7 +2159,7 @@ export default function Home() {
           className={`nav-tab-btn ${activeTab === "trends" ? "active" : ""}`}
           onClick={() => setActiveTab("trends")}
         >
-          <span className="nav-tab-icon">📈</span>
+          <span className="nav-tab-icon"><Icon name="bars" size={24} /></span>
           <span className="nav-tab-label">Trends</span>
         </button>
 
@@ -2181,7 +2168,7 @@ export default function Home() {
           className={`nav-tab-btn ${activeTab === "space" ? "active" : ""}`}
           onClick={() => setActiveTab("space")}
         >
-          <span className="nav-tab-icon">⚙️</span>
+          <span className="nav-tab-icon"><Icon name="space" size={24} /></span>
           <span className="nav-tab-label">Space</span>
         </button>
       </nav>
@@ -2446,14 +2433,14 @@ function BottomSheetWindow({
                   className={`segmented-btn ${direction === "campus" ? "active" : ""}`}
                   onClick={() => setDirection("campus")}
                 >
-                  🎓 To campus
+                  To campus
                 </button>
                 <button
                   type="button"
                   className={`segmented-btn ${direction === "home" ? "active" : ""}`}
                   onClick={() => setDirection("home")}
                 >
-                  🏡 Back home
+                  Back home
                 </button>
               </div>
             </div>
@@ -2468,14 +2455,14 @@ function BottomSheetWindow({
                   className={`segmented-btn ${tripMode === "shared" ? "active" : ""}`}
                   onClick={() => setTripMode("shared")}
                 >
-                  👥 Shared (50/50)
+                  Shared (50/50)
                 </button>
                 <button
                   type="button"
                   className={`segmented-btn ${tripMode === "solo" ? "active" : ""}`}
                   onClick={() => setTripMode("solo")}
                 >
-                  👤 Solo (100%)
+                  Solo (100%)
                 </button>
               </div>
             </div>
@@ -2581,7 +2568,7 @@ function BottomSheetWindow({
                   void onSignInPasskey();
                 }}
               >
-                <span>🔑</span> Sign in with Face ID
+                Sign in with Face ID
               </button>
             )}
             <button
@@ -2686,7 +2673,7 @@ function BottomSheetWindow({
                 }}
                 onClick={() => setShortcutMode("email")}
               >
-                📧 Auto-Detect Email
+                Auto-Detect Email
               </button>
               <button
                 type="button"
@@ -2703,7 +2690,7 @@ function BottomSheetWindow({
                 }}
                 onClick={() => setShortcutMode("manual")}
               >
-                ⚡ Siri / 1-Tap
+                Siri / 1-Tap
               </button>
             </div>
 
@@ -2711,7 +2698,6 @@ function BottomSheetWindow({
               <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                 <div style={{ background: "rgba(16, 185, 129, 0.08)", border: "1px solid rgba(16, 185, 129, 0.25)", borderRadius: "12px", padding: "12px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 700, fontSize: "13px", color: "#065f46" }}>
-                    <span>✨</span>
                     <span>100% Automatic Background Logging</span>
                   </div>
                   <p style={{ fontSize: "11.5px", color: "#047857", margin: "4px 0 0 0", lineHeight: 1.45 }}>
@@ -2723,7 +2709,6 @@ function BottomSheetWindow({
                 <div style={{ background: "var(--surface-container)", borderRadius: "14px", padding: "14px", border: "1px solid var(--border)", display: "flex", flexDirection: "column", gap: "10px" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                      <span style={{ fontSize: "15px" }}>⚡</span>
                       <span style={{ fontSize: "13px", fontWeight: 700 }}>n8n Cloud / Self-Hosted Workflow</span>
                     </div>
                     <span style={{ fontSize: "10px", background: "rgba(239, 68, 68, 0.15)", color: "#ef4444", padding: "2px 6px", borderRadius: "4px", fontWeight: 700 }}>Recommended</span>
@@ -2785,7 +2770,7 @@ function BottomSheetWindow({
                       notify("Copied n8n workflow! Paste it (Ctrl+V) on your n8n canvas.", "success");
                     }}
                   >
-                    <span>📋 Copy Ready-to-Use n8n Workflow JSON</span>
+                    <span>Copy Ready-to-Use n8n Workflow JSON</span>
                   </button>
 
                   <div style={{ fontSize: "11px", color: "var(--muted)", lineHeight: 1.45, background: "var(--surface)", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}>
@@ -2874,7 +2859,7 @@ function BottomSheetWindow({
 
                 {/* Instant Test Box */}
                 <div style={{ background: "var(--surface-container)", borderRadius: "14px", padding: "12px", border: "1px solid var(--border)", display: "flex", flexDirection: "column", gap: "8px" }}>
-                  <span style={{ fontSize: "12px", fontWeight: 700 }}>🧪 Test Receipt Auto-Detection</span>
+                  <span style={{ fontSize: "12px", fontWeight: 700 }}>Test Receipt Auto-Detection</span>
                   <textarea
                     rows={3}
                     placeholder="Paste an Uber or DiDi email receipt here to test..."

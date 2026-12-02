@@ -808,3 +808,101 @@ export function computeMonthlyComparisonMetrics(
   };
 }
 
+
+/* ------------------------------------------------------------------ */
+/* Month-by-month history                                              */
+/* ------------------------------------------------------------------ */
+
+export type MonthSummary = {
+  /** "2026-11" */
+  key: string;
+  year: number;
+  /** 0-11 */
+  month: number;
+  /** "Nov" */
+  shortLabel: string;
+  /** "November 2026" */
+  longLabel: string;
+  /** Your share: half of shared rides + your own solo rides. */
+  personal: number;
+  /** Everything both of you rode that month. */
+  groupTotal: number;
+  rides: number;
+  sharedRides: number;
+  soloRides: number;
+  /** Your share of rides to campus / back home. */
+  campus: number;
+  home: number;
+  /** Cash each member actually handed the driver. */
+  paidBy: Record<string, number>;
+  /** College days you rode that month. */
+  daysRidden: number;
+  /** Your share per day ridden. */
+  perDay: number;
+};
+
+const longMonth = new Intl.DateTimeFormat("en", { month: "long", year: "numeric" });
+const shortMonth = new Intl.DateTimeFormat("en", { month: "short" });
+
+/** Month key in local time, e.g. "2026-11". */
+export function monthKey(dateInput: Date | string): string {
+  const d = typeof dateInput === "string" ? new Date(dateInput) : dateInput;
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+}
+
+/**
+ * One summary per calendar month, oldest first, from the first ride's month
+ * up to the month of `now`. Months without rides are kept (as zeros) so the
+ * chart shows gaps honestly.
+ */
+export function computeMonthlyHistory(trips: Trip[], memberId: string, now: Date = new Date()): MonthSummary[] {
+  if (!memberId) return [];
+  const dated = (trips || []).filter((t) => t.ride_at && !Number.isNaN(new Date(t.ride_at).getTime()));
+  const firstMs = dated.length ? Math.min(...dated.map((t) => new Date(t.ride_at).getTime())) : now.getTime();
+  const first = new Date(firstMs);
+
+  const buckets = new Map<string, Trip[]>();
+  for (const t of dated) {
+    const k = monthKey(t.ride_at);
+    if (!buckets.has(k)) buckets.set(k, []);
+    buckets.get(k)!.push(t);
+  }
+
+  const out: MonthSummary[] = [];
+  const end = new Date(now.getFullYear(), now.getMonth(), 1);
+  for (let d = new Date(first.getFullYear(), first.getMonth(), 1); d <= end; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+    const k = monthKey(d);
+    const list = buckets.get(k) ?? [];
+    const mine = list.filter((t) => t.trip_mode === "shared" || t.solo_by === memberId);
+    const personal = personalTotal(list, memberId);
+    const paidBy: Record<string, number> = {};
+    for (const t of list) paidBy[t.paid_by] = (paidBy[t.paid_by] ?? 0) + (Number(t.amount) || 0);
+    const daysRidden = new Set(mine.map((t) => toLocalDateKey(t.ride_at))).size;
+    out.push({
+      key: k,
+      year: d.getFullYear(),
+      month: d.getMonth(),
+      shortLabel: shortMonth.format(d),
+      longLabel: longMonth.format(d),
+      personal,
+      groupTotal: list.reduce((s, t) => s + (Number(t.amount) || 0), 0),
+      rides: list.length,
+      sharedRides: list.filter((t) => t.trip_mode === "shared").length,
+      soloRides: mine.filter((t) => t.trip_mode === "solo").length,
+      campus: personalTotal(list.filter((t) => t.direction === "campus"), memberId),
+      home: personalTotal(list.filter((t) => t.direction === "home"), memberId),
+      paidBy,
+      daysRidden,
+      perDay: daysRidden ? personal / daysRidden : 0,
+    });
+  }
+  return out;
+}
+
+/** Change against the month before, as a fraction (0.12 = 12% more). Null when there is nothing to compare. */
+export function monthOverMonth(history: MonthSummary[], index: number): number | null {
+  if (index <= 0 || index >= history.length) return null;
+  const prev = history[index - 1].personal;
+  if (!prev) return null;
+  return (history[index].personal - prev) / prev;
+}
